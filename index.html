@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vertical Shooting Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="game-shell" aria-label="Vertical shooting game">
+      <header class="hud">
+        <div class="hud-stat">
+          <span class="hud-label">Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Level</span>
+          <strong id="level">1</strong>
+        </div>
+        <div class="hud-stat hud-stat-right">
+          <span class="hud-label">Life</span>
+          <strong id="lives">3</strong>
+        </div>
+
+        <div class="exp-panel">
+          <div class="exp-row">
+            <span class="hud-label">EXP</span>
+            <span id="expText" class="exp-text">0 / 100</span>
+          </div>
+          <div class="exp-bar" aria-label="Experience bar">
+            <div id="expFill" class="exp-fill"></div>
+          </div>
+        </div>
+
+        <div class="audio-panel" aria-label="Sound settings">
+          <button id="bgmToggle" class="audio-button" type="button">BGM ON</button>
+          <button id="soundToggle" class="audio-button" type="button">Sound ON</button>
+          <label class="volume-control">
+            <span>Vol</span>
+            <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.35">
+          </label>
+        </div>
+
+        <button id="startButton" class="start-button" type="button">Start</button>
+      </header>
+
+      <div id="gameArea" class="game-area" tabindex="0" aria-label="Game area">
+        <div id="player" class="player" aria-hidden="true"></div>
+
+        <div id="levelUpModal" class="level-up-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="levelUpTitle">
+          <div class="level-up-box">
+            <p class="level-up-kicker">Level Up</p>
+            <h2 id="levelUpTitle">レベル <span id="levelUpLevel">2</span></h2>
+            <div class="upgrade-grid">
+              <button class="upgrade-button" type="button" data-upgrade="fireRate">
+                <strong>攻撃速度上昇</strong>
+                <span>弾の発射間隔を短縮</span>
+              </button>
+              <button class="upgrade-button" type="button" data-upgrade="bulletCount">
+                <strong>弾数増加</strong>
+                <span>一度に発射される弾を増加</span>
+              </button>
+              <button class="upgrade-button" type="button" data-upgrade="moveSpeed">
+                <strong>移動速度上昇</strong>
+                <span>プレイヤー移動速度を上昇</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay" class="overlay">
+          <h1>Sky Blaster</h1>
+          <p id="message">Startを押して出撃</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
